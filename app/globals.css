@@ -11,6 +11,8 @@
   --color-brand-red-dark: #b01510;
   --color-brand-yellow: #f5b800;
   --color-brand-green: #1f8a3b;
+  --color-wa: #148a4c;
+  --color-wa-dark: #0f6e3c;
   --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
   --animate-marquee: marquee 38s linear infinite;
@@ -51,6 +53,44 @@ body {
   font-optical-sizing: auto;
 }
 
+/* Hero entrance */
+.fade-up {
+  animation: fade-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Floating WhatsApp: one soft, slow ring */
+.wa-float::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: #25d366;
+  opacity: 0;
+  z-index: -1;
+  animation: wa-ring 4s ease-out 2s infinite;
+}
+@keyframes wa-ring {
+  0% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  60%,
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
 /* Scroll-reveal */
 .reveal {
   opacity: 0;
@@ -74,6 +114,8 @@ body {
     transform: none;
     transition: none;
   }
+  .fade-up,
+  .wa-float::before,
   .animate-marquee,
   .animate-float {
     animation: none !important;
